@@ -84,6 +84,8 @@ def validate():
         if not path.is_file():
             continue
         relative = path.relative_to(ROOT)
+        if relative.parts[0] == ".git":
+            continue
         require(not set(relative.parts) & {".git", ".pbi", "node_modules", "dist", "__pycache__", ".playwright", ".agents"},
                 f"Local state must not be published: {relative}")
         require(not path.name.startswith(".env") or path.name == ".env.example",

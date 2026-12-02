@@ -186,6 +186,7 @@ python scripts\validate_package.py
 Run this on an **unconfigured** checkout. It checks archive/file integrity, all table
 schemas/counts, sixteen foreign keys, sales arithmetic, stock consistency, notebook
 Python syntax, JSON, shared bindings, portable placeholders, and publication hygiene.
+The checkout's root `.git` metadata is excluded from publication checks.
 The GitHub workflow separately installs, typechecks/builds, and unit-tests the app.
 
 **Publication check status:** offline package/data checks, mocked execution of all three
