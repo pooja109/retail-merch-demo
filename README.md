@@ -189,16 +189,13 @@ Python syntax, JSON, shared bindings, portable placeholders, and publication hyg
 The checkout's root `.git` metadata is excluded from publication checks.
 The GitHub workflow separately installs, typechecks/builds, and unit-tests the app.
 
-**Publication check status:** offline package/data checks, mocked execution of all three
+**Publication check status:** this public copy's
+[GitHub Actions validation](https://github.com/pooja109/retail-merch-demo/actions/runs/46918319949)
+passed `python scripts/validate_package.py`, `npm ci`, `npm run build --ignore-scripts`,
+and `npm test`. The source package also reported passing mocked execution of all three
 notebooks, recipient-clone configuration checks, and official Power BI report schema
-validation passed in the source package. Its first GitHub Actions attempt was blocked before any steps ran:
-**hosted runners are disabled by enterprise policy**. Consequently, a fresh standalone
-app dependency install, typecheck/build, and unit-test run are **not yet verified**.
-An enterprise administrator must authorize suitable runners, or a recipient can run
-the documented build/test commands in their own approved development environment.
-Those source-enterprise restrictions do not establish runner availability for this public
-copy; consult this repository's Actions results. This starter does not modify runner or
-enterprise policies.
+validation; those additional checks were not rerun for this copy.
+This starter does not modify runner or enterprise policies.
 
 **No recipient Fabric deployment is performed by CI.** Packaging does not change the
 source author's live workspace, reports, semantic model, tenant settings, or original
