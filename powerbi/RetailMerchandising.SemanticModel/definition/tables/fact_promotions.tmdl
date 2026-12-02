@@ -1,0 +1,97 @@
+table fact_promotions
+	lineageTag: 7788195d-f84c-48d0-ae36-cb895babe416
+	sourceLineageTag: [dbo].[fact_promotions]
+
+	column promotion_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 32d49722-04a3-4973-b5d4-e32dccb5bf9b
+		sourceLineageTag: promotion_key
+		summarizeBy: sum
+		sourceColumn: promotion_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_id
+		dataType: string
+		lineageTag: bfcf4111-1cbf-49ac-a20c-a4d3a734494e
+		sourceLineageTag: promotion_id
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 94dcb74e-a760-40ba-9ef7-d8cb68ab9643
+		sourceLineageTag: product_key
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_name
+		dataType: string
+		lineageTag: 3b6c0f34-49c7-4ffe-acd6-ccaf4fc6b5ba
+		sourceLineageTag: promotion_name
+		summarizeBy: none
+		sourceColumn: promotion_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4eba9dfe-6205-43b0-a245-2d25f01a8291
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d8b4c9d2-7c06-4458-af23-6ac2ee3e4e61
+		sourceLineageTag: end_date
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_percent
+		dataType: int64
+		formatString: 0
+		lineageTag: aa9d8efb-0cbd-47ce-accf-0afb0780d045
+		sourceLineageTag: discount_percent
+		summarizeBy: sum
+		sourceColumn: discount_percent
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 1a3d03c6-a714-4594-9296-0740fd37138b
+		sourceLineageTag: channel
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column funding_source
+		dataType: string
+		lineageTag: fb8df71f-a232-4baa-8931-382263dfc553
+		sourceLineageTag: funding_source
+		summarizeBy: none
+		sourceColumn: funding_source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_promotions = entity
+		mode: directLake
+		source
+			entityName: fact_promotions
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Retail Merchandising - Vendor and Item Details"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cda2fc4c-4597-495b-8617-76a599d02a33"
+  }
+}

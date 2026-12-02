@@ -1,0 +1,84 @@
+table fact_merchandising_compliance
+	lineageTag: 5065a278-ed93-4e40-993c-204bbe8799b5
+	sourceLineageTag: [dbo].[fact_merchandising_compliance]
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e7bb04ab-ea68-4cf6-891e-48764d56d1e7
+		sourceLineageTag: date_key
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d7a0f18-5923-4a7a-a043-efb25bfa4117
+		sourceLineageTag: store_key
+		summarizeBy: sum
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column planogram_score
+		dataType: double
+		lineageTag: 2a0892c2-525e-44cd-b69c-79f0099af624
+		sourceLineageTag: planogram_score
+		summarizeBy: sum
+		sourceColumn: planogram_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column endcap_execution_score
+		dataType: double
+		lineageTag: e5ee05c3-1f7c-4506-8b57-04b8d6f22a93
+		sourceLineageTag: endcap_execution_score
+		summarizeBy: sum
+		sourceColumn: endcap_execution_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_tag_accuracy_pct
+		dataType: double
+		lineageTag: f1a650e4-4875-44d6-9141-933267972d67
+		sourceLineageTag: price_tag_accuracy_pct
+		summarizeBy: sum
+		sourceColumn: price_tag_accuracy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column photo_audit_pass_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e9147c45-5270-47d9-bfba-2a773d3bb224
+		sourceLineageTag: photo_audit_pass_flag
+		summarizeBy: none
+		sourceColumn: photo_audit_pass_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_corrective_actions
+		dataType: int64
+		formatString: 0
+		lineageTag: e8599ba4-3224-4da7-8c35-630223b65116
+		sourceLineageTag: open_corrective_actions
+		summarizeBy: sum
+		sourceColumn: open_corrective_actions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_merchandising_compliance = entity
+		mode: directLake
+		source
+			entityName: fact_merchandising_compliance
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

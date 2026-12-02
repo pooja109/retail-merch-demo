@@ -1,0 +1,124 @@
+table dim_store
+	lineageTag: b841f99c-0282-426e-a739-20cd4d9ea8a3
+	sourceLineageTag: [dbo].[dim_store]
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 06f58331-d446-40eb-88ff-01012b25b61e
+		sourceLineageTag: store_key
+		summarizeBy: sum
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 61036b91-be54-4a7e-9bc4-db43ae79f3b3
+		sourceLineageTag: store_id
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0346e6df-4057-4856-ab73-ddefaf7240cd
+		sourceLineageTag: property_key
+		summarizeBy: sum
+		sourceColumn: property_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 93aaaff3-abd3-4605-9ddc-4494ff0a05d5
+		sourceLineageTag: region_key
+		summarizeBy: sum
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: a984b3fc-b4eb-4fcd-8e72-19611100dda0
+		sourceLineageTag: store_name
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 534a35b0-cf08-4fae-b3f8-9949c9fb7122
+		sourceLineageTag: state
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 048512de-c07a-467b-bd00-f4a35f4c0c62
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_format
+		dataType: string
+		lineageTag: 275eb658-dd9e-49c8-a347-325f05b70c84
+		sourceLineageTag: store_format
+		summarizeBy: none
+		sourceColumn: store_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 5d88e7da-4790-44ef-963f-aebb5d7b9260
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 34da1f97-39d2-4227-a361-2d191300e14c
+		sourceLineageTag: open_date
+		summarizeBy: none
+		sourceColumn: open_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_alias
+		dataType: string
+		lineageTag: 6be47d7b-a053-4d21-9f59-a2583a438ecb
+		sourceLineageTag: manager_alias
+		summarizeBy: none
+		sourceColumn: manager_alias
+
+		annotation SummarizationSetBy = Automatic
+
+	column rls_region
+		dataType: string
+		lineageTag: 9dfe165b-b94f-4565-aab9-3f991c7d0ceb
+		sourceLineageTag: rls_region
+		summarizeBy: none
+		sourceColumn: rls_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_store = entity
+		mode: directLake
+		source
+			entityName: dim_store
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

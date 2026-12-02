@@ -1,0 +1,127 @@
+table dim_product
+	lineageTag: da0566ea-e516-492d-be42-11eb04c484a6
+	sourceLineageTag: [dbo].[dim_product]
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c4d53188-32b0-4153-be1e-83a5f16380d4
+		sourceLineageTag: product_key
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 0e7cd622-ee87-4071-a051-787a76a9bc10
+		sourceLineageTag: sku
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: c73b088b-3a18-4ad0-a691-e91bafe8da4f
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 6caf6845-d397-4360-9574-aa09335040b5
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 3efe4cf8-1f97-437c-a5f1-2afd24eb6a54
+		sourceLineageTag: subcategory
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: bc7bf8d7-ac3a-416b-93c0-e6311f4422c0
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 72a57bd2-5ebb-4e31-bd08-67d706fb925a
+		sourceLineageTag: vendor_key
+		summarizeBy: sum
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_size
+		dataType: string
+		lineageTag: c1472164-56be-462a-8364-c3eb2e391c75
+		sourceLineageTag: unit_size
+		summarizeBy: none
+		sourceColumn: unit_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_cost
+		dataType: double
+		lineageTag: bbd15d03-3e64-4214-8c0e-b81371eb07b3
+		sourceLineageTag: standard_cost
+		summarizeBy: sum
+		sourceColumn: standard_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column list_price
+		dataType: double
+		lineageTag: cfd29804-6d66-4e71-8ac7-0d5cf972acf9
+		sourceLineageTag: list_price
+		summarizeBy: sum
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column private_label_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 266cc5d8-dc7f-4b19-8035-0fb45ede355b
+		sourceLineageTag: private_label_flag
+		summarizeBy: none
+		sourceColumn: private_label_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9e7021df-4b8f-4246-a5bd-d16b3aa950d6
+		sourceLineageTag: active_flag
+		summarizeBy: none
+		sourceColumn: active_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

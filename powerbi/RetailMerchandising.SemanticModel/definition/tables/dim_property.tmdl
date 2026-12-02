@@ -1,0 +1,96 @@
+table dim_property
+	lineageTag: a9ffce26-be86-49aa-bdce-e10606cfcfea
+	sourceLineageTag: [dbo].[dim_property]
+
+	column property_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e4196d9e-16b7-45e2-b0cb-196518243843
+		sourceLineageTag: property_key
+		summarizeBy: sum
+		sourceColumn: property_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_id
+		dataType: string
+		lineageTag: 861b1ebb-e542-433a-bf10-b3044fb16119
+		sourceLineageTag: property_id
+		summarizeBy: none
+		sourceColumn: property_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b4ccc1c4-840b-4fe5-a5a6-1ce1174d7ac1
+		sourceLineageTag: region_key
+		summarizeBy: sum
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_name
+		dataType: string
+		lineageTag: 8ab72b36-27f7-4dae-a74f-1b9013dee573
+		sourceLineageTag: property_name
+		summarizeBy: none
+		sourceColumn: property_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_format
+		dataType: string
+		lineageTag: f66f05d4-aca4-4958-9a9d-3f0e0d9612b1
+		sourceLineageTag: property_format
+		summarizeBy: none
+		sourceColumn: property_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column leased_square_feet
+		dataType: int64
+		formatString: 0
+		lineageTag: f4d88cf5-1712-424b-8e89-ab5a9b8c51c8
+		sourceLineageTag: leased_square_feet
+		summarizeBy: sum
+		sourceColumn: leased_square_feet
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 036c9706-1eca-4ddb-a23a-56c5b12ab66f
+		sourceLineageTag: open_date
+		summarizeBy: none
+		sourceColumn: open_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column remodel_wave
+		dataType: string
+		lineageTag: 83e88f88-94ff-4597-82f6-214ecfc9cdf4
+		sourceLineageTag: remodel_wave
+		summarizeBy: none
+		sourceColumn: remodel_wave
+
+		annotation SummarizationSetBy = Automatic
+
+	column rls_property_group
+		dataType: string
+		lineageTag: dcef18a4-a01c-46d5-a1ed-5c2798cd0042
+		sourceLineageTag: rls_property_group
+		summarizeBy: none
+		sourceColumn: rls_property_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_property = entity
+		mode: directLake
+		source
+			entityName: dim_property
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

@@ -1,0 +1,38 @@
+table security_store_access
+	lineageTag: a18ec1f9-b688-4067-8991-7bc076ab6d68
+	sourceLineageTag: [dbo].[security_store_access]
+
+	column user_alias
+		dataType: string
+		lineageTag: b32e6789-1b87-410a-8adb-86e6628e8cd4
+		sourceLineageTag: user_alias
+		summarizeBy: none
+		sourceColumn: user_alias
+
+		annotation SummarizationSetBy = Automatic
+
+	column rls_region
+		dataType: string
+		lineageTag: 6cda9ef1-05ff-452d-8a70-336892a5d442
+		sourceLineageTag: rls_region
+		summarizeBy: none
+		sourceColumn: rls_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column access_level
+		dataType: string
+		lineageTag: 96eb9464-28b0-431e-b4bd-7215915d0165
+		sourceLineageTag: access_level
+		summarizeBy: none
+		sourceColumn: access_level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition security_store_access = entity
+		mode: directLake
+		source
+			entityName: security_store_access
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

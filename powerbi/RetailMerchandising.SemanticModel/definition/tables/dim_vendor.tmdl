@@ -1,0 +1,58 @@
+table dim_vendor
+	lineageTag: 8dcb3952-cf08-4fe7-a89c-cbb9c5c8488b
+	sourceLineageTag: [dbo].[dim_vendor]
+
+	column vendor_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f74a04c-32f9-4c69-af17-c1702e473c77
+		sourceLineageTag: vendor_key
+		summarizeBy: sum
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		lineageTag: a97cb0a4-810d-46bd-8731-49e8deffad39
+		sourceLineageTag: vendor_id
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: 4d779d02-6f2a-4497-b439-86541f7e993f
+		sourceLineageTag: vendor_name
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_tier
+		dataType: string
+		lineageTag: 11d2684c-2bec-4ddf-9182-1a37ae02e4e0
+		sourceLineageTag: vendor_tier
+		summarizeBy: none
+		sourceColumn: vendor_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a874616a-2ab2-4903-925a-f5f434fecb3d
+		sourceLineageTag: payment_terms_days
+		summarizeBy: sum
+		sourceColumn: payment_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendor = entity
+		mode: directLake
+		source
+			entityName: dim_vendor
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

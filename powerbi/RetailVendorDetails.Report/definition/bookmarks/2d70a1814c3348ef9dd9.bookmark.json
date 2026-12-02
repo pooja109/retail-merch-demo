@@ -1,0 +1,244 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "name": "2d70a1814c3348ef9dd9",
+  "displayName": "Item Details default filters",
+  "options": {
+    "targetVisualNames": [
+      "a82927aa1f6a3f70485c",
+      "db031df44ae69d201d75",
+      "ce4742cda01edabc27b3",
+      "4665b1ffc2a948213d3d",
+      "bf0b1b39b5e51b243ecd",
+      "b1ddd272d59e8d13e98e",
+      "f0a0a0bf434ff6ec0d00",
+      "d33e4947df9554bd6ae1",
+      "885d6085552e22e32c84",
+      "59ab589ae11ee268a1e4"
+    ],
+    "suppressData": false,
+    "suppressDisplay": true,
+    "suppressActiveSection": true,
+    "applyOnlyToTargetVisuals": false
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "6f2271d98d6c44f994e3",
+    "filters": {
+      "byExpr": []
+    },
+    "sections": {
+      "6f2271d98d6c44f994e3": {
+        "filters": {
+          "byExpr": []
+        },
+        "visualContainers": {
+          "a82927aa1f6a3f70485c": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "d",
+                                "Entity": "dim_calendar",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "And": {
+                                    "Left": {
+                                      "Comparison": {
+                                        "ComparisonKind": 2,
+                                        "Left": {
+                                          "Column": {
+                                            "Expression": {
+                                              "SourceRef": {
+                                                "Source": "d"
+                                              }
+                                            },
+                                            "Property": "date"
+                                          }
+                                        },
+                                        "Right": {
+                                          "Literal": {
+                                            "Value": "datetime'2026-07-06T00:00:00'"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "Right": {
+                                      "Comparison": {
+                                        "ComparisonKind": 3,
+                                        "Left": {
+                                          "Column": {
+                                            "Expression": {
+                                              "SourceRef": {
+                                                "Source": "d"
+                                              }
+                                            },
+                                            "Property": "date"
+                                          }
+                                        },
+                                        "Right": {
+                                          "Literal": {
+                                            "Value": "datetime'2026-10-06T00:00:00'"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "db031df44ae69d201d75": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "ce4742cda01edabc27b3": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "4665b1ffc2a948213d3d": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "bf0b1b39b5e51b243ecd": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "b1ddd272d59e8d13e98e": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "f0a0a0bf434ff6ec0d00": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "d33e4947df9554bd6ae1": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {}
+                    }
+                  ]
+                }
+              }
+            },
+            "filters": {
+              "byExpr": []
+            }
+          },
+          "885d6085552e22e32c84": {
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          },
+          "59ab589ae11ee268a1e4": {
+            "filters": {
+              "byExpr": []
+            },
+            "highlight": {
+              "selection": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

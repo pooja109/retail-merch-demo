@@ -1,0 +1,64 @@
+relationship efcb3981-e15a-ffbd-0429-e263141ba188
+	fromColumn: fact_sales_daily.date_key
+	toColumn: dim_calendar.date_key
+
+relationship fact_store_visits_daily_dim_calendar
+	fromColumn: fact_store_visits_daily.date_key
+	toColumn: dim_calendar.date_key
+
+relationship fact_merchandising_compliance_dim_calendar
+	fromColumn: fact_merchandising_compliance.date_key
+	toColumn: dim_calendar.date_key
+
+relationship fact_inventory_weekly_dim_calendar
+	fromColumn: fact_inventory_weekly.snapshot_date_key
+	toColumn: dim_calendar.date_key
+
+relationship fact_kpi_scorecard_monthly_dim_calendar
+	fromColumn: fact_kpi_scorecard_monthly.month_key
+	toColumn: dim_calendar.date_key
+
+relationship fact_sales_daily_dim_store
+	fromColumn: fact_sales_daily.store_key
+	toColumn: dim_store.store_key
+
+relationship fact_store_visits_daily_dim_store
+	fromColumn: fact_store_visits_daily.store_key
+	toColumn: dim_store.store_key
+
+relationship fact_merchandising_compliance_dim_store
+	fromColumn: fact_merchandising_compliance.store_key
+	toColumn: dim_store.store_key
+
+relationship fact_inventory_weekly_dim_store
+	fromColumn: fact_inventory_weekly.store_key
+	toColumn: dim_store.store_key
+
+relationship fact_kpi_scorecard_monthly_dim_store
+	fromColumn: fact_kpi_scorecard_monthly.store_key
+	toColumn: dim_store.store_key
+
+relationship dim_store_dim_property
+	fromColumn: dim_store.property_key
+	toColumn: dim_property.property_key
+
+relationship dim_store_dim_region
+	fromColumn: dim_store.region_key
+	toColumn: dim_region.region_key
+
+relationship fact_sales_daily_dim_product
+	fromColumn: fact_sales_daily.product_key
+	toColumn: dim_product.product_key
+
+relationship fact_inventory_weekly_dim_product
+	fromColumn: fact_inventory_weekly.product_key
+	toColumn: dim_product.product_key
+
+relationship fact_promotions_dim_product
+	fromColumn: fact_promotions.product_key
+	toColumn: dim_product.product_key
+
+relationship dim_product_dim_vendor
+	fromColumn: dim_product.vendor_key
+	toColumn: dim_vendor.vendor_key
+

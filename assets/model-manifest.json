@@ -1,0 +1,20 @@
+[
+  "powerbi/RetailMerchandising.SemanticModel/definition.pbism",
+  "powerbi/RetailMerchandising.SemanticModel/definition/database.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/expressions.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/model.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/relationships.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/dim_calendar.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/dim_product.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/dim_property.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/dim_region.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/dim_store.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/dim_vendor.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/fact_inventory_weekly.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/fact_kpi_scorecard_monthly.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/fact_merchandising_compliance.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/fact_promotions.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/fact_sales_daily.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/fact_store_visits_daily.tmdl",
+  "powerbi/RetailMerchandising.SemanticModel/definition/tables/security_store_access.tmdl"
+]

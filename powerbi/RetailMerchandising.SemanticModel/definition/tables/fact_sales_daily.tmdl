@@ -1,0 +1,186 @@
+table fact_sales_daily
+	lineageTag: 34e3de8f-6ab2-4d99-aed9-45852824ec41
+	sourceLineageTag: [dbo].[fact_sales_daily]
+
+	measure 'Total Net Sales' = SUM ( 'fact_sales_daily'[net_sales_amount] )
+		formatString: $#,0.00
+		lineageTag: 60afbddd-c22f-42fa-be89-5930e6352714
+
+	measure 'Total Gross Sales' = SUM ( 'fact_sales_daily'[gross_sales_amount] )
+		formatString: $#,0.00
+		lineageTag: 6248f88c-318b-49a4-a08b-adb18531b711
+
+	measure 'Total Discount' = SUM ( 'fact_sales_daily'[discount_amount] )
+		formatString: $#,0.00
+		lineageTag: ed749f44-7706-438f-b637-05c8fae92dd6
+
+	measure 'Total Units Sold' = SUM ( 'fact_sales_daily'[units_sold] )
+		formatString: #,0
+		lineageTag: feb44c68-dd98-4013-a511-1ba7df075e83
+
+	measure 'Total Return Units' = SUM ( 'fact_sales_daily'[return_units] )
+		formatString: #,0
+		lineageTag: c9f0fb1f-db83-4419-a2a1-2627eb8ad83b
+
+	measure 'Total Cost' = SUM ( 'fact_sales_daily'[cost_amount] )
+		formatString: $#,0.00
+		lineageTag: 99477030-a448-4e89-8b59-4267bbb85f4e
+
+	measure 'Total Gross Margin' = SUM ( 'fact_sales_daily'[gross_margin_amount] )
+		formatString: $#,0.00
+		lineageTag: 842d77aa-bef3-4cc9-b42c-0a098861a856
+
+	measure 'Gross Margin %' = DIVIDE ( [Total Gross Margin], [Total Net Sales] )
+		formatString: 0.00%
+		lineageTag: 46fa321f-deb5-4372-992a-8bc4bae75b19
+
+	column sales_id
+		dataType: string
+		lineageTag: 6a0eb076-caf8-4ef7-89e8-327f070546d8
+		sourceLineageTag: sales_id
+		summarizeBy: none
+		sourceColumn: sales_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b3dfe8ac-6a9d-4ecb-b738-3b119d969637
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c30e2e53-f1f2-41db-88e7-f52ece6c19c9
+		sourceLineageTag: store_key
+		summarizeBy: sum
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ae76c508-bb36-4dc6-9712-035648ae2a30
+		sourceLineageTag: product_key
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_key
+		dataType: int64
+		lineageTag: 09d53eab-459d-4c9f-a443-91445cb9d6e7
+		sourceLineageTag: promotion_key
+		summarizeBy: sum
+		sourceColumn: promotion_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_system
+		dataType: string
+		lineageTag: 3d163ff5-64b9-48a3-b922-ef194aa0f929
+		sourceLineageTag: source_system
+		summarizeBy: none
+		sourceColumn: source_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 91f23da1-d724-4b27-8dc5-160ecd56cf31
+		sourceLineageTag: units_sold
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales_amount
+		dataType: double
+		lineageTag: 7aa1e9a7-8dcd-4554-b419-1931c0d191bc
+		sourceLineageTag: gross_sales_amount
+		summarizeBy: sum
+		sourceColumn: gross_sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: b2cdfcf6-16b7-4d24-9163-550ddd204c21
+		sourceLineageTag: discount_amount
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales_amount
+		dataType: double
+		lineageTag: b5c059d5-0e22-4186-88df-18dd7291aef9
+		sourceLineageTag: net_sales_amount
+		summarizeBy: sum
+		sourceColumn: net_sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_amount
+		dataType: double
+		lineageTag: 3bd3e803-5ef2-4e7e-bf9d-7089a0e2d6dc
+		sourceLineageTag: cost_amount
+		summarizeBy: sum
+		sourceColumn: cost_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_margin_amount
+		dataType: double
+		lineageTag: 0b200289-7243-4c93-b628-56c8e02846a2
+		sourceLineageTag: gross_margin_amount
+		summarizeBy: sum
+		sourceColumn: gross_margin_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b799390-d0b7-468e-ab99-1d346911819d
+		sourceLineageTag: return_units
+		summarizeBy: sum
+		sourceColumn: return_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_batch_id
+		dataType: string
+		lineageTag: 03bc7c84-7bba-42e0-84d9-ede97065d7de
+		sourceLineageTag: load_batch_id
+		summarizeBy: none
+		sourceColumn: load_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales_daily = entity
+		mode: directLake
+		source
+			entityName: fact_sales_daily
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

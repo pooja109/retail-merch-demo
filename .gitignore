@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.retail-config.json
+retail-setup-bundle.zip
+__pycache__/
+.pbi/
+node_modules/
+dist/
+*.tsbuildinfo
+*.pbix
+*.pbit
+*.bak
+app/rayfin/.project.json
+app/rayfin/.deployments.json
+app/rayfin/.lockfile.json
+app/rayfin/.env

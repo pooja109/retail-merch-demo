@@ -1,0 +1,76 @@
+{
+  "description": "Entirely synthetic Retail demonstration data; not actual customer or company data.",
+  "seed": 20261027,
+  "sales_date_range": [
+    "2026-07-01",
+    "2026-10-31"
+  ],
+  "tables": {
+    "dim_calendar": {
+      "file": "dim_calendar.csv",
+      "rows": 365,
+      "sha256": "e7c943a3aa5dc2b67074f9f5f8df82c6562e536bbd3f659ebf048cfa2029645b"
+    },
+    "dim_product": {
+      "file": "dim_product.csv",
+      "rows": 18,
+      "sha256": "204062136ab6a688aa6a5c72b9ec62a81d58328a2f21e5e5599541982e3854bb"
+    },
+    "dim_property": {
+      "file": "dim_property.csv",
+      "rows": 50,
+      "sha256": "58e113e18fc0c5ba689b35d9d0cfea73cf608554e48123fe462c59d98a3d3755"
+    },
+    "dim_region": {
+      "file": "dim_region.csv",
+      "rows": 4,
+      "sha256": "0942ce3952336742b62cde50040729c2d9c56a9f13a1118cb59ff67e561ca73a"
+    },
+    "dim_store": {
+      "file": "dim_store.csv",
+      "rows": 50,
+      "sha256": "63ab627654585270da4e2e1d6a2239d8dccc647e4affeddcd989e7db09b26e10"
+    },
+    "dim_vendor": {
+      "file": "dim_vendor.csv",
+      "rows": 6,
+      "sha256": "17f4317feb5b9921106c99d9913a5149b68940bddab41ec1c26e4f67a9f4c996"
+    },
+    "fact_inventory_weekly": {
+      "file": "fact_inventory_weekly.csv",
+      "rows": 15300,
+      "sha256": "870d4bc0e24dd1ca39af4ba657bcc113f33c3902e191ebd23cfa62a8270a2210"
+    },
+    "fact_kpi_scorecard_monthly": {
+      "file": "fact_kpi_scorecard_monthly.csv",
+      "rows": 200,
+      "sha256": "1853889163307b30d6ea5cc13473f90043476338993a984c3fdb738956fcab01"
+    },
+    "fact_merchandising_compliance": {
+      "file": "fact_merchandising_compliance.csv",
+      "rows": 6150,
+      "sha256": "a2a1d61dba89b611d7dae624f2c1a7ae22b4546f37a47dcb7a32f2aacc4810d0"
+    },
+    "fact_promotions": {
+      "file": "fact_promotions.csv",
+      "rows": 18,
+      "sha256": "9380e7ff892e7ccdf4c1834c35e61176957d432db66d932748ea1e8ee35a343d"
+    },
+    "fact_sales_daily": {
+      "file": "fact_sales_daily.csv",
+      "rows": 36900,
+      "sha256": "1ef23d9d5c36921222d02d2eb55df2e605e7a291b576f7f11bbe59ba9a6f6227"
+    },
+    "fact_store_visits_daily": {
+      "file": "fact_store_visits_daily.csv",
+      "rows": 6150,
+      "sha256": "5d901b5de57ddc9a60831872ab5b8fcb0b72ba595cad243c170c1da2223e3110"
+    },
+    "security_store_access": {
+      "file": "security_store_access.csv",
+      "rows": 4,
+      "sha256": "819aeb265733397667e2a38e8e8dc696c6b4c26b5ac6590f12ecd3bca01e2cb8"
+    }
+  },
+  "archive_sha256": "e7e5c88a7852ae636b3d2bcd16ba46d61e8091466fbb8cc65611a28cef9ed5e0"
+}

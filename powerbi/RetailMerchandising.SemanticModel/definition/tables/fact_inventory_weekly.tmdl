@@ -1,0 +1,172 @@
+table fact_inventory_weekly
+	lineageTag: b81a090f-08ae-424b-bb9a-18dd15b8b033
+	sourceLineageTag: [dbo].[fact_inventory_weekly]
+
+	/// Observed store-product weekly inventory rows with a known out-of-stock flag; unknown flags are excluded.
+	measure 'Inventory Observations' = CALCULATE ( COUNTROWS ( 'fact_inventory_weekly' ), KEEPFILTERS ( NOT ISBLANK ( 'fact_inventory_weekly'[out_of_stock_flag] ) ) )
+		formatString: #,0
+		displayFolder: Vendor Details
+		lineageTag: 3bb1f5a0-7075-4e11-b17e-deee9669eb07
+
+	/// Observed store-product inventory rows explicitly marked not out of stock. Blank flags are not treated as false.
+	measure 'In Stock Observations' = CALCULATE ( COUNTROWS ( 'fact_inventory_weekly' ), KEEPFILTERS ( 'fact_inventory_weekly'[out_of_stock_flag] == FALSE () ) )
+		formatString: #,0
+		displayFolder: Vendor Details
+		lineageTag: 7dc36919-b808-41f3-b9c4-046ffa4b491e
+
+	/// Share of known weekly store-product observations not out of stock. Not a certified equivalent of Base In Stock %.
+	measure 'Weekly In Stock %' = DIVIDE ( COALESCE ( [In Stock Observations], 0 ), [Inventory Observations] )
+		formatString: 0.00%
+		displayFolder: Vendor Details
+		lineageTag: ea8b0663-b1b2-4012-b231-a47ac3810274
+
+	/// Common latest inventory snapshot within the current date interval, independent of product and location filters; security filters remain in effect.
+	measure 'Latest Inventory Snapshot Key' = CALCULATE ( MAX ( 'fact_inventory_weekly'[snapshot_date_key] ), REMOVEFILTERS ( 'dim_product' ), REMOVEFILTERS ( 'dim_vendor' ), REMOVEFILTERS ( 'dim_store' ), REMOVEFILTERS ( 'dim_region' ), REMOVEFILTERS ( 'dim_property' ) )
+		formatString: 0
+		isHidden
+		displayFolder: Vendor Details
+		lineageTag: 2b17247f-9c21-4cc3-9d1f-72cc51417e7d
+
+	/// On-hand units at the common latest snapshot in the selected date interval; never summed across weeks.
+	measure 'Snapshot On Hand Units' =
+			VAR _snapshot = [Latest Inventory Snapshot Key]
+			RETURN IF ( NOT ISBLANK ( _snapshot ), CALCULATE ( SUM ( 'fact_inventory_weekly'[on_hand_units] ), KEEPFILTERS ( 'fact_inventory_weekly'[snapshot_date_key] = _snapshot ) ) )
+		formatString: #,0
+		displayFolder: Vendor Details
+		lineageTag: c791417a-e38f-4acc-9b9c-fb1d45c25f23
+
+	/// On-order units at the common latest snapshot in the selected date interval.
+	measure 'Snapshot On Order Units' =
+			VAR _snapshot = [Latest Inventory Snapshot Key]
+			RETURN IF ( NOT ISBLANK ( _snapshot ), CALCULATE ( SUM ( 'fact_inventory_weekly'[on_order_units] ), KEEPFILTERS ( 'fact_inventory_weekly'[snapshot_date_key] = _snapshot ) ) )
+		formatString: #,0
+		displayFolder: Vendor Details
+		lineageTag: 1dad1900-1302-4262-ad98-17f910ea041c
+
+	/// Inventory value at the common latest snapshot in the selected date interval.
+	measure 'Snapshot Inventory Value' =
+			VAR _snapshot = [Latest Inventory Snapshot Key]
+			RETURN IF ( NOT ISBLANK ( _snapshot ), CALCULATE ( SUM ( 'fact_inventory_weekly'[inventory_value_amount] ), KEEPFILTERS ( 'fact_inventory_weekly'[snapshot_date_key] = _snapshot ) ) )
+		formatString: $#,0.00
+		displayFolder: Vendor Details
+		lineageTag: 39304157-0653-405d-985f-762e57c97ad9
+
+	/// Store-product rows explicitly out of stock at the latest selected inventory snapshot.
+	measure 'Snapshot Out-of-Stock Observations' =
+			VAR _snapshot = [Latest Inventory Snapshot Key]
+			VAR _observations = CALCULATE ( [Inventory Observations], KEEPFILTERS ( 'fact_inventory_weekly'[snapshot_date_key] = _snapshot ) )
+			RETURN IF ( NOT ISBLANK ( _snapshot ) && _observations > 0, COALESCE ( CALCULATE ( COUNTROWS ( 'fact_inventory_weekly' ), KEEPFILTERS ( 'fact_inventory_weekly'[snapshot_date_key] = _snapshot ), KEEPFILTERS ( 'fact_inventory_weekly'[out_of_stock_flag] == TRUE () ) ), 0 ) )
+		formatString: #,0
+		displayFolder: Vendor Details
+		lineageTag: 50f34eb5-3c25-4af9-9947-4ad8c324e96e
+
+	/// In-stock observation rate at the common latest snapshot; totals recompute from observations, not averages of percentages.
+	measure 'Snapshot In Stock %' =
+			VAR _snapshot = [Latest Inventory Snapshot Key]
+			RETURN IF ( NOT ISBLANK ( _snapshot ), CALCULATE ( [Weekly In Stock %], KEEPFILTERS ( 'fact_inventory_weekly'[snapshot_date_key] = _snapshot ) ) )
+		formatString: 0.00%
+		displayFolder: Vendor Details
+		lineageTag: 8c9dbb90-0a20-4e9e-b3d0-053085ab6f08
+
+	column snapshot_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a22b572-14db-49b0-bb05-7aa11a2da492
+		sourceLineageTag: snapshot_date_key
+		summarizeBy: sum
+		sourceColumn: snapshot_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2492833a-ded2-4405-9a39-b7d060917e51
+		sourceLineageTag: store_key
+		summarizeBy: sum
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fc19f0b6-e58d-4b3f-a028-caf419ce28c4
+		sourceLineageTag: product_key
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_hand_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dd714c3-f6dc-41ca-b17b-50473766dca9
+		sourceLineageTag: on_hand_units
+		summarizeBy: sum
+		sourceColumn: on_hand_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_order_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 26dc713f-6c37-4824-875c-645b2c481605
+		sourceLineageTag: on_order_units
+		summarizeBy: sum
+		sourceColumn: on_order_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_point_units
+		dataType: int64
+		formatString: 0
+		lineageTag: a6bbb25b-c5fd-483e-a030-4bf82eb35866
+		sourceLineageTag: reorder_point_units
+		summarizeBy: sum
+		sourceColumn: reorder_point_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_of_supply
+		dataType: double
+		lineageTag: 6e0992ec-40c3-4100-acf9-e63802a9dfb3
+		sourceLineageTag: days_of_supply
+		summarizeBy: sum
+		sourceColumn: days_of_supply
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column out_of_stock_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7a815678-311a-4f0b-ba3f-40c86737d149
+		sourceLineageTag: out_of_stock_flag
+		summarizeBy: none
+		sourceColumn: out_of_stock_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_value_amount
+		dataType: double
+		lineageTag: 0d3b5cdc-b0c4-4ab6-8e7b-5fe202ebe577
+		sourceLineageTag: inventory_value_amount
+		isDefaultLabel
+		summarizeBy: sum
+		sourceColumn: inventory_value_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_inventory_weekly = entity
+		mode: directLake
+		source
+			entityName: fact_inventory_weekly
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+
+	changedProperty = Name
+

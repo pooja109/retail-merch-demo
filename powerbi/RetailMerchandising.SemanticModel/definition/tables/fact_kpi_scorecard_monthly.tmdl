@@ -1,0 +1,147 @@
+table fact_kpi_scorecard_monthly
+	lineageTag: 4a5dac3d-fa4a-4a71-866e-58439f7883a1
+	sourceLineageTag: [dbo].[fact_kpi_scorecard_monthly]
+
+	column kpi_scorecard_id
+		dataType: string
+		lineageTag: 16fdd79c-6efb-4174-9fcf-2cebf886c20a
+		sourceLineageTag: kpi_scorecard_id
+		summarizeBy: none
+		sourceColumn: kpi_scorecard_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aea8dd4b-2fad-4dfc-b74b-00d66a6c7cb1
+		sourceLineageTag: month_key
+		summarizeBy: sum
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b6d72be5-819b-4914-ac8c-123188f4d02a
+		sourceLineageTag: store_key
+		summarizeBy: sum
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_amount
+		dataType: double
+		lineageTag: b21a7df2-58fa-4a44-acb4-ac1bc53305c2
+		sourceLineageTag: sales_amount
+		summarizeBy: sum
+		sourceColumn: sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_plan_amount
+		dataType: double
+		lineageTag: 3664f584-0c65-4ea4-8025-dbbc9454d275
+		sourceLineageTag: sales_plan_amount
+		summarizeBy: sum
+		sourceColumn: sales_plan_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_vs_plan_pct
+		dataType: double
+		lineageTag: 4cb69bf9-2604-456f-9196-e4793397c5e3
+		sourceLineageTag: sales_vs_plan_pct
+		summarizeBy: sum
+		sourceColumn: sales_vs_plan_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 069d2c28-f06a-4867-85c3-9d0a2466c353
+		sourceLineageTag: units_sold
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_margin_pct
+		dataType: double
+		lineageTag: bbb09ce2-f0be-4e27-9fe6-0948a73a8093
+		sourceLineageTag: gross_margin_pct
+		summarizeBy: sum
+		sourceColumn: gross_margin_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inventory_turnover
+		dataType: double
+		lineageTag: 8b238edb-9451-4fe9-93e3-0baf96c9fcee
+		sourceLineageTag: inventory_turnover
+		summarizeBy: sum
+		sourceColumn: inventory_turnover
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column out_of_stock_pct
+		dataType: double
+		lineageTag: 33f39d5f-f19f-40d6-8859-c30526419de5
+		sourceLineageTag: out_of_stock_pct
+		summarizeBy: sum
+		sourceColumn: out_of_stock_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column planogram_compliance_pct
+		dataType: double
+		lineageTag: 3cce8428-3f52-4620-9af4-7a80654d134a
+		sourceLineageTag: planogram_compliance_pct
+		summarizeBy: sum
+		sourceColumn: planogram_compliance_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotion_lift_pct
+		dataType: double
+		lineageTag: 92b1fab7-0753-493c-8c5f-3da8e2c8a0a5
+		sourceLineageTag: promotion_lift_pct
+		summarizeBy: sum
+		sourceColumn: promotion_lift_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kpi_wave
+		dataType: string
+		lineageTag: 34197dba-4866-4a53-895f-8163e61e355a
+		sourceLineageTag: kpi_wave
+		summarizeBy: none
+		sourceColumn: kpi_wave
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_kpi_scorecard_monthly = entity
+		mode: directLake
+		source
+			entityName: fact_kpi_scorecard_monthly
+			schemaName: dbo
+			expressionSource: 'DirectLake - Retail'
+

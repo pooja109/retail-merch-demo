@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - Retail"]
+
+annotation __LastRPTime = 134357654997543393
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit","MCP-PBIModeling-Hosted","MCP-PBIModeling"]
+
+ref table dim_calendar
+ref table dim_product
+ref table dim_property
+ref table dim_region
+ref table dim_store
+ref table dim_vendor
+ref table fact_inventory_weekly
+ref table fact_kpi_scorecard_monthly
+ref table fact_merchandising_compliance
+ref table fact_promotions
+ref table fact_sales_daily
+ref table fact_store_visits_daily
+ref table security_store_access
+

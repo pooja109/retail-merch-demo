@@ -1,0 +1,484 @@
+{
+  "dim_calendar": [
+    {
+      "name": "date_key",
+      "type": "int64"
+    },
+    {
+      "name": "date",
+      "type": "dateTime"
+    },
+    {
+      "name": "calendar_year",
+      "type": "int64"
+    },
+    {
+      "name": "calendar_month",
+      "type": "int64"
+    },
+    {
+      "name": "month_name",
+      "type": "string"
+    },
+    {
+      "name": "week_of_year",
+      "type": "int64"
+    },
+    {
+      "name": "day_of_week",
+      "type": "string"
+    },
+    {
+      "name": "is_weekend",
+      "type": "boolean"
+    },
+    {
+      "name": "fiscal_year",
+      "type": "string"
+    },
+    {
+      "name": "fiscal_quarter",
+      "type": "string"
+    }
+  ],
+  "dim_product": [
+    {
+      "name": "product_key",
+      "type": "int64"
+    },
+    {
+      "name": "sku",
+      "type": "string"
+    },
+    {
+      "name": "product_name",
+      "type": "string"
+    },
+    {
+      "name": "category",
+      "type": "string"
+    },
+    {
+      "name": "subcategory",
+      "type": "string"
+    },
+    {
+      "name": "brand",
+      "type": "string"
+    },
+    {
+      "name": "vendor_key",
+      "type": "int64"
+    },
+    {
+      "name": "unit_size",
+      "type": "string"
+    },
+    {
+      "name": "standard_cost",
+      "type": "double"
+    },
+    {
+      "name": "list_price",
+      "type": "double"
+    },
+    {
+      "name": "private_label_flag",
+      "type": "boolean"
+    },
+    {
+      "name": "active_flag",
+      "type": "boolean"
+    }
+  ],
+  "dim_property": [
+    {
+      "name": "property_key",
+      "type": "int64"
+    },
+    {
+      "name": "property_id",
+      "type": "string"
+    },
+    {
+      "name": "region_key",
+      "type": "int64"
+    },
+    {
+      "name": "property_name",
+      "type": "string"
+    },
+    {
+      "name": "property_format",
+      "type": "string"
+    },
+    {
+      "name": "leased_square_feet",
+      "type": "int64"
+    },
+    {
+      "name": "open_date",
+      "type": "dateTime"
+    },
+    {
+      "name": "remodel_wave",
+      "type": "string"
+    },
+    {
+      "name": "rls_property_group",
+      "type": "string"
+    }
+  ],
+  "dim_region": [
+    {
+      "name": "region_key",
+      "type": "int64"
+    },
+    {
+      "name": "region_id",
+      "type": "string"
+    },
+    {
+      "name": "region_name",
+      "type": "string"
+    },
+    {
+      "name": "market_city",
+      "type": "string"
+    },
+    {
+      "name": "market_type",
+      "type": "string"
+    }
+  ],
+  "dim_store": [
+    {
+      "name": "store_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_id",
+      "type": "string"
+    },
+    {
+      "name": "property_key",
+      "type": "int64"
+    },
+    {
+      "name": "region_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_name",
+      "type": "string"
+    },
+    {
+      "name": "state",
+      "type": "string"
+    },
+    {
+      "name": "city",
+      "type": "string"
+    },
+    {
+      "name": "store_format",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "name": "open_date",
+      "type": "dateTime"
+    },
+    {
+      "name": "manager_alias",
+      "type": "string"
+    },
+    {
+      "name": "rls_region",
+      "type": "string"
+    }
+  ],
+  "dim_vendor": [
+    {
+      "name": "vendor_key",
+      "type": "int64"
+    },
+    {
+      "name": "vendor_id",
+      "type": "string"
+    },
+    {
+      "name": "vendor_name",
+      "type": "string"
+    },
+    {
+      "name": "vendor_tier",
+      "type": "string"
+    },
+    {
+      "name": "payment_terms_days",
+      "type": "int64"
+    }
+  ],
+  "fact_inventory_weekly": [
+    {
+      "name": "snapshot_date_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_key",
+      "type": "int64"
+    },
+    {
+      "name": "product_key",
+      "type": "int64"
+    },
+    {
+      "name": "on_hand_units",
+      "type": "int64"
+    },
+    {
+      "name": "on_order_units",
+      "type": "int64"
+    },
+    {
+      "name": "reorder_point_units",
+      "type": "int64"
+    },
+    {
+      "name": "days_of_supply",
+      "type": "double"
+    },
+    {
+      "name": "out_of_stock_flag",
+      "type": "boolean"
+    },
+    {
+      "name": "inventory_value_amount",
+      "type": "double"
+    }
+  ],
+  "fact_kpi_scorecard_monthly": [
+    {
+      "name": "kpi_scorecard_id",
+      "type": "string"
+    },
+    {
+      "name": "month_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_key",
+      "type": "int64"
+    },
+    {
+      "name": "sales_amount",
+      "type": "double"
+    },
+    {
+      "name": "sales_plan_amount",
+      "type": "double"
+    },
+    {
+      "name": "sales_vs_plan_pct",
+      "type": "double"
+    },
+    {
+      "name": "units_sold",
+      "type": "int64"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "double"
+    },
+    {
+      "name": "inventory_turnover",
+      "type": "double"
+    },
+    {
+      "name": "out_of_stock_pct",
+      "type": "double"
+    },
+    {
+      "name": "planogram_compliance_pct",
+      "type": "double"
+    },
+    {
+      "name": "promotion_lift_pct",
+      "type": "double"
+    },
+    {
+      "name": "kpi_wave",
+      "type": "string"
+    }
+  ],
+  "fact_merchandising_compliance": [
+    {
+      "name": "date_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_key",
+      "type": "int64"
+    },
+    {
+      "name": "planogram_score",
+      "type": "double"
+    },
+    {
+      "name": "endcap_execution_score",
+      "type": "double"
+    },
+    {
+      "name": "price_tag_accuracy_pct",
+      "type": "double"
+    },
+    {
+      "name": "photo_audit_pass_flag",
+      "type": "boolean"
+    },
+    {
+      "name": "open_corrective_actions",
+      "type": "int64"
+    }
+  ],
+  "fact_promotions": [
+    {
+      "name": "promotion_key",
+      "type": "int64"
+    },
+    {
+      "name": "promotion_id",
+      "type": "string"
+    },
+    {
+      "name": "product_key",
+      "type": "int64"
+    },
+    {
+      "name": "promotion_name",
+      "type": "string"
+    },
+    {
+      "name": "start_date",
+      "type": "dateTime"
+    },
+    {
+      "name": "end_date",
+      "type": "dateTime"
+    },
+    {
+      "name": "discount_percent",
+      "type": "int64"
+    },
+    {
+      "name": "channel",
+      "type": "string"
+    },
+    {
+      "name": "funding_source",
+      "type": "string"
+    }
+  ],
+  "fact_sales_daily": [
+    {
+      "name": "sales_id",
+      "type": "string"
+    },
+    {
+      "name": "date_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_key",
+      "type": "int64"
+    },
+    {
+      "name": "product_key",
+      "type": "int64"
+    },
+    {
+      "name": "promotion_key",
+      "type": "int64"
+    },
+    {
+      "name": "source_system",
+      "type": "string"
+    },
+    {
+      "name": "units_sold",
+      "type": "int64"
+    },
+    {
+      "name": "gross_sales_amount",
+      "type": "double"
+    },
+    {
+      "name": "discount_amount",
+      "type": "double"
+    },
+    {
+      "name": "net_sales_amount",
+      "type": "double"
+    },
+    {
+      "name": "cost_amount",
+      "type": "double"
+    },
+    {
+      "name": "gross_margin_amount",
+      "type": "double"
+    },
+    {
+      "name": "return_units",
+      "type": "int64"
+    },
+    {
+      "name": "load_batch_id",
+      "type": "string"
+    }
+  ],
+  "fact_store_visits_daily": [
+    {
+      "name": "date_key",
+      "type": "int64"
+    },
+    {
+      "name": "store_key",
+      "type": "int64"
+    },
+    {
+      "name": "visitor_count",
+      "type": "int64"
+    },
+    {
+      "name": "transaction_count",
+      "type": "int64"
+    },
+    {
+      "name": "avg_wait_minutes",
+      "type": "double"
+    },
+    {
+      "name": "digital_coupon_redemptions",
+      "type": "int64"
+    }
+  ],
+  "security_store_access": [
+    {
+      "name": "user_alias",
+      "type": "string"
+    },
+    {
+      "name": "rls_region",
+      "type": "string"
+    },
+    {
+      "name": "access_level",
+      "type": "string"
+    }
+  ]
+}

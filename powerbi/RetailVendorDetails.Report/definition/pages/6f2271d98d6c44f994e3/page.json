@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6f2271d98d6c44f994e3",
+  "displayName": "Item Level Details - State Sales",
+  "displayOption": "FitToPage",
+  "width": 1920,
+  "height": 1080,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "59ab589ae11ee268a1e4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "885d6085552e22e32c84",
+      "type": "DataFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "a82927aa1f6a3f70485c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "db031df44ae69d201d75",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "ce4742cda01edabc27b3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "4665b1ffc2a948213d3d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "bf0b1b39b5e51b243ecd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "b1ddd272d59e8d13e98e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "f0a0a0bf434ff6ec0d00",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885d6085552e22e32c84",
+      "target": "d33e4947df9554bd6ae1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "a82927aa1f6a3f70485c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "db031df44ae69d201d75",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "ce4742cda01edabc27b3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "4665b1ffc2a948213d3d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "bf0b1b39b5e51b243ecd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "b1ddd272d59e8d13e98e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "f0a0a0bf434ff6ec0d00",
+      "type": "NoFilter"
+    },
+    {
+      "source": "59ab589ae11ee268a1e4",
+      "target": "d33e4947df9554bd6ae1",
+      "type": "NoFilter"
+    }
+  ]
+}

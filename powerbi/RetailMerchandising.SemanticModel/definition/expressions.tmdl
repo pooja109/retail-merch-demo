@@ -1,0 +1,12 @@
+/// Recipient-specific OneLake connection. The setup notebook replaces the workspace and lakehouse placeholders in the shareable model before creating it.
+expression 'DirectLake - Retail' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/{{WORKSPACE_ID}}/{{LAKEHOUSE_ID}}", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 2c9ea06e-823b-4af9-87fd-207f55632ab1
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[agg_region_monthly]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[agg_product_monthly]"}},"objectType":"Table"}]
+
